@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Apex Moto · Tienda de equipación, accesorios y mantenimiento de motos.">
+  <title>Apex Moto · MiTienda</title>
+  <link rel="icon" href="img/apex.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Saltar al catálogo</a>
+  <header class="cabecera">
+    <div class="container tienda-ancho d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <a class="marca" href="./" aria-label="Apex Moto, inicio"><span aria-hidden="true"></span>APEX<span class="marca-moto">MOTO</span></a>
+      <nav class="acciones d-flex flex-wrap align-items-center gap-2" aria-label="Navegación de la tienda">
+        <label class="visually-hidden" for="cliente">Perfil de cliente</label>
+        <select id="cliente" class="form-select perfil" disabled>
+          <option value="">Cargando perfiles…</option>
+        </select>
+        <a class="btn btn-borde" href="#pedidos">Mis pedidos</a>
+        <a class="btn btn-acento enlace-carrito" href="carrito.html"><span>Carrito (<span id="unidades">0</span>)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tienda-ancho">
+    <section class="portada" aria-labelledby="tit-portada">
+      <div class="portada-contenido">
+        <h1 id="tit-portada">Todo para<br>salir a <em>rodar.</em></h1>
+        <p>Equipación, accesorios y mantenimiento para tu próxima ruta.</p>
+        <a class="btn btn-acento cta" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="portada-foto" src="img/moto-circuito.jpg" alt="Moto deportiva negra rodando en un circuito" fetchpriority="high">
+    </section>
+
+    <div id="aviso-conexion" class="alert aviso" role="alert" hidden></div>
+
+    <div class="row g-4 principal">
+      <section id="catalogo" class="col-lg-8" aria-labelledby="tit-catalogo">
+        <div class="titulo-seccion d-flex flex-wrap align-items-end justify-content-between gap-2">
+          <h2 id="tit-catalogo">Catálogo</h2>
+          <label class="visually-hidden" for="buscar">Buscar en el catálogo</label>
+          <input class="form-control buscar" id="buscar" type="search" placeholder="Buscar productos…">
+        </div>
+        <div class="barra-catalogo d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div id="categorias" class="filtros d-flex flex-wrap gap-2" aria-label="Categorías"></div>
+          <p id="recuento" class="muted mb-0" aria-live="polite"></p>
+        </div>
+        <div id="aviso-catalogo" class="alert aviso" role="alert" hidden></div>
+        <div id="aviso-valoraciones" class="alert aviso" role="alert" hidden></div>
+        <div id="productos" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+          <p class="muted">Cargando catálogo…</p>
+        </div>
+      </section>
+
+      <aside class="col-lg-4" aria-label="Carrito de la compra">
+        <section class="panel carrito" id="carrito" aria-labelledby="tit-carrito">
+          <div class="panel-cabecera"><h2 id="tit-carrito">Carrito</h2><p id="perfil-carrito" class="muted mb-0"></p></div>
+          <div id="aviso-clientes" class="alert aviso" role="alert" hidden></div>
+          <div id="aviso-carrito" class="alert aviso" role="alert" hidden></div>
+          <div id="aviso-operacion" class="alert aviso" role="status" hidden></div>
+          <div id="lineas-carrito"><p class="muted">Tu carrito está vacío.</p></div>
+          <div class="total d-flex justify-content-between gap-2"><span>Total</span><strong id="total-carrito">0,00 €</strong></div>
+          <button type="button" class="btn btn-acento w-100" id="comprar" disabled>Comprar</button>
+          <a class="enlace-carrito-completo" href="carrito.html">Ver carrito completo <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+
+      <section id="pedidos" class="col-12" aria-labelledby="tit-pedidos">
+        <div class="titulo-seccion"><h2 id="tit-pedidos">Mis pedidos</h2></div>
+        <div id="lista-pedidos"><p class="muted">Cargando pedidos…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie mt-5">
+    <div class="container tienda-ancho d-flex flex-wrap justify-content-between gap-2">
+      <span>Apex Moto · MiTienda · 2.º DAW</span>
+    </div>
+  </footer>
+
+  <template id="plantilla-producto">
+    <div class="col"><article class="producto d-flex flex-column h-100">
+      <a class="producto-foto" href="./">
+        <img class="producto-imagen" loading="lazy" decoding="async" width="512" height="512" alt="">
+      </a>
+      <header class="producto-cabecera d-flex justify-content-between align-items-center gap-2">
+        <span class="producto-categoria"></span><span class="producto-stock"></span>
+      </header>
+      <div class="producto-contenido d-flex flex-column flex-grow-1">
+        <h3><a class="producto-nombre" href="./"></a></h3>
+        <p class="producto-descripcion"></p>
+        <p class="producto-valoracion"></p>
+        <div class="producto-pie d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <strong class="producto-precio"></strong>
+          <button type="button" class="btn btn-borde producto-anadir">Añadir</button>
+        </div>
+      </div>
+    </article></div>
+  </template>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Apex Moto · Tienda de equipación, accesorios y mantenimiento de motos.">
+  <title>Mi carrito · Apex Moto</title>
+  <link rel="icon" href="img/apex.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#carrito">Saltar al carrito</a>
+  <header class="cabecera">
+    <div class="container tienda-ancho d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <a class="marca" href="./" aria-label="Apex Moto, inicio"><span aria-hidden="true"></span>APEX<span class="marca-moto">MOTO</span></a>
+      <nav class="acciones d-flex flex-wrap align-items-center gap-2" aria-label="Navegación de la tienda">
+        <label class="visually-hidden" for="cliente">Perfil de cliente</label>
+        <select id="cliente" class="form-select perfil" disabled>
+          <option value="">Cargando perfiles…</option>
+        </select>
+        <a class="btn btn-borde" href="./#pedidos">Mis pedidos</a>
+        <a class="btn btn-acento enlace-carrito" href="carrito.html" aria-current="page"><span>Carrito (<span id="unidades">0</span>)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tienda-ancho carrito-pagina" id="carrito">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="./#catalogo">Catálogo</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Carrito</span>
+    </nav>
+
+    <header class="carrito-titulo">
+      <h1>Mi carrito</h1>
+      <p class="muted" id="perfil-carrito"></p>
+    </header>
+
+    <div id="aviso-conexion" class="alert aviso" role="alert" hidden></div>
+    <div id="aviso-clientes" class="alert aviso" role="alert" hidden></div>
+    <div id="aviso-carrito" class="alert aviso" role="alert" hidden></div>
+    <div id="aviso-catalogo" class="alert aviso" role="alert" hidden></div>
+    <div id="aviso-operacion" class="alert aviso" role="status" hidden></div>
+
+    <div class="carrito-reticula">
+      <section class="panel carrito-listado" aria-labelledby="tit-carrito-productos" data-carrito-completo>
+        <div class="carrito-columnas">
+          <h2 id="tit-carrito-productos">Productos</h2>
+          <span class="carrito-col-cantidad" aria-hidden="true">Cantidad</span>
+          <span class="carrito-col-importe" aria-hidden="true">Importe</span>
+        </div>
+
+        <ul class="lista-carrito-completo" id="lineas-carrito"></ul>
+
+        <div class="carrito-vacio" id="estado-carrito" role="status">
+          <h3 id="estado-carrito-titulo" tabindex="-1">Cargando carrito…</h3>
+          <p id="estado-carrito-texto" class="muted" hidden></p>
+          <a class="btn btn-borde" id="estado-carrito-enlace" href="./#catalogo" hidden>Explorar catálogo</a>
+          <button class="btn btn-borde" id="reintentar-carrito" type="button" hidden>Reintentar</button>
+        </div>
+
+        <div class="carrito-regreso" id="regreso-carrito" hidden>
+          <a href="./#catalogo"><span aria-hidden="true">←</span> Seguir comprando</a>
+        </div>
+      </section>
+
+      <aside class="panel carrito-resumen" aria-labelledby="tit-resumen">
+        <h2 id="tit-resumen">Resumen del pedido</h2>
+        <div class="resumen-unidades"><span>Unidades</span><strong id="unidades-resumen">0</strong></div>
+        <div class="resumen-total" aria-live="polite">
+          <span>Total</span>
+          <strong id="total-carrito">0,00 €</strong>
+        </div>
+        <p id="aviso-stock-carrito" class="aviso-stock-carrito" hidden>Ajusta las cantidades marcadas para poder comprar.</p>
+        <button type="button" class="btn btn-acento w-100" id="comprar" disabled>Comprar</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie mt-5">
+    <div class="container tienda-ancho">Apex Moto · MiTienda · 2.º DAW</div>
+  </footer>
+</body>
+</html>
